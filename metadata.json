@@ -1,0 +1,6 @@
+{
+  "name": "Draft Survey",
+  "description": "Phần mềm giám định mớn nước tàu biển với thông số tàu, bảng thủy tĩnh và báo cáo tự động.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "Vessel": {
+      "title": "Vessel",
+      "description": "Ship particulars and hydrostatic table owned by a marine surveyor.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Vessel name." },
+        "imoNumber": { "type": "string", "description": "IMO number." },
+        "callSign": { "type": "string", "description": "Radio call sign." },
+        "flag": { "type": "string", "description": "Flag state." },
+        "lbp": { "type": "number", "description": "Length Between Perpendiculars (m)." },
+        "lightShip": { "type": "number", "description": "Lightship weight (MT)." },
+        "dwt": { "type": "number", "description": "Deadweight tonnage (MT)." },
+        "stdDensity": { "type": "number", "description": "Hydrostatic table reference water density." },
+        "fwdMarkDist": { "type": "number", "description": "Distance from forward draft mark to FP (m)." },
+        "midMarkDist": { "type": "number", "description": "Distance from midship draft mark to midships (m)." },
+        "aftMarkDist": { "type": "number", "description": "Distance from aft draft mark to AP (m)." },
+        "hydrostaticRows": { "type": "array", "description": "Hydrostatic table rows (draft, displacement, tpc, lcf, mtc)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "name",
+        "imoNumber",
+        "callSign",
+        "flag",
+        "lbp",
+        "lightShip",
+        "dwt",
+        "stdDensity",
+        "fwdMarkDist",
+        "midMarkDist",
+        "aftMarkDist",
+        "hydrostaticRows",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DraftSurvey": {
+      "title": "DraftSurvey",
+      "description": "Draft survey record with initial and final draft readings, deductibles, and calculated cargo tonnage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "vesselId": { "type": "string", "description": "Parent Vessel document ID." },
+        "vesselName": { "type": "string", "description": "Snapshot vessel name." },
+        "imoNumber": { "type": "string", "description": "Snapshot IMO number." },
+        "surveyNumber": { "type": "string", "description": "Survey reference number." },
+        "portName": { "type": "string", "description": "Port of survey." },
+        "cargoName": { "type": "string", "description": "Cargo commodity description." },
+        "surveyType": { "type": "string", "enum": ["LOADING", "DISCHARGING"], "description": "Loading or discharging operation." },
+        "meanMode": { "type": "string", "enum": ["QUARTER_MEAN", "SIMPLE_MEAN"], "description": "Mean draft formula." },
+        "blQuantity": { "type": "number", "description": "Bill of Lading tonnage (MT)." },
+        "surveyorName": { "type": "string", "description": "Surveyor full name." },
+        "chiefOfficerName": { "type": "string", "description": "Vessel Chief Officer / Master name." },
+        "notes": { "type": "string", "description": "Surveyor remarks." },
+        "status": { "type": "string", "enum": ["DRAFT", "COMPLETED"], "description": "Survey status." },
+        "initialStage": { "type": "object", "description": "Initial draft readings, water density, and deductibles." },
+        "finalStage": { "type": "object", "description": "Final draft readings, water density, and deductibles." },
+        "hasFinalStage": { "type": "boolean", "description": "Whether final survey readings have been recorded." },
+        "cargoWeight": { "type": "number", "description": "Calculated cargo weight (MT)." },
+        "shipConstant": { "type": "number", "description": "Calculated ship constant (MT)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "vesselId",
+        "vesselName",
+        "imoNumber",
+        "surveyNumber",
+        "portName",
+        "cargoName",
+        "surveyType",
+        "meanMode",
+        "blQuantity",
+        "surveyorName",
+        "chiefOfficerName",
+        "notes",
+        "status",
+        "initialStage",
+        "finalStage",
+        "hasFinalStage",
+        "cargoWeight",
+        "shipConstant",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LicenseKey": {
+      "title": "LicenseKey",
+      "description": "Device-bound license key issued exclusively by admin (Vudoan211510@gmail.com) for 1-year or lifetime access.",
+      "type": "object",
+      "properties": {
+        "keyCode": { "type": "string", "description": "License key string matching the document ID." },
+        "boundDeviceId": { "type": "string", "description": "Target device fingerprint ID (DSID-XXXX-XXXX-XXXX-XXXX)." },
+        "targetEmail": { "type": "string", "description": "Optional lowercased Google account email constraint, empty if open to any account on the bound device." },
+        "planType": { "type": "string", "enum": ["TRIAL_15D", "ONE_YEAR", "LIFETIME"], "description": "License validity tier." },
+        "durationDays": { "type": "integer", "description": "15 for TRIAL_15D, 365 for ONE_YEAR, 0 for LIFETIME." },
+        "status": { "type": "string", "enum": ["ISSUED", "ACTIVE", "REVOKED"], "description": "Current lifecycle status of the key." },
+        "issuedByUid": { "type": "string", "description": "Admin Firebase Auth UID that issued this key." },
+        "issuedByEmail": { "type": "string", "description": "Admin verified email that issued this key." },
+        "claimedByUid": { "type": "string", "description": "Firebase Auth UID of the account that activated the key (empty until claimed)." },
+        "claimedByEmail": { "type": "string", "description": "Lowercased Google email of the account that activated the key (empty until claimed)." },
+        "note": { "type": "string", "description": "Admin label or vessel/user remark." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())." },
+        "claimedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when user claimed this key (omitted while ISSUED)." },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Expiration timestamp for ONE_YEAR keys (omitted while ISSUED or for LIFETIME)." }
+      },
+      "required": [
+        "keyCode",
+        "boundDeviceId",
+        "targetEmail",
+        "planType",
+        "durationDays",
+        "status",
+        "issuedByUid",
+        "issuedByEmail",
+        "claimedByUid",
+        "claimedByEmail",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DeviceActivation": {
+      "title": "DeviceActivation",
+      "description": "Per-user, per-device activation pointer validated against an ACTIVE LicenseKey in the same batch.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "userEmail": { "type": "string", "description": "Lowercased verified Google account email." },
+        "deviceId": { "type": "string", "description": "Normalized device ID matching the document ID." },
+        "licenseKeyCode": { "type": "string", "description": "Activated LicenseKey document ID." },
+        "planType": { "type": "string", "enum": ["TRIAL_15D", "ONE_YEAR", "LIFETIME"], "description": "Activated license tier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on activation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Expiration timestamp for ONE_YEAR tier (omitted for LIFETIME)." }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "deviceId",
+        "licenseKeyCode",
+        "planType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LicenseRequest": {
+      "title": "LicenseRequest",
+      "description": "Device activation request submitted by a signed-in user for admin approval and key issuance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Requester Firebase Auth UID." },
+        "userEmail": { "type": "string", "description": "Lowercased verified Google account email." },
+        "displayName": { "type": "string", "description": "Requester display name or surveyor label." },
+        "deviceId": { "type": "string", "description": "Requester device ID." },
+        "requestedPlan": { "type": "string", "enum": ["TRIAL_15D", "ONE_YEAR", "LIFETIME"], "description": "Requested license plan." },
+        "note": { "type": "string", "description": "Requester or admin remark." },
+        "status": { "type": "string", "enum": ["PENDING", "FULFILLED", "REJECTED"], "description": "Request status." },
+        "issuedKeyCode": { "type": "string", "description": "Key code issued by admin when fulfilled (empty while pending)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "userEmail",
+        "displayName",
+        "deviceId",
+        "requestedPlan",
+        "note",
+        "status",
+        "issuedKeyCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrialDeviceClaim": {
+      "title": "TrialDeviceClaim",
+      "description": "One-time 15-day free trial lock per device fingerprint.",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "description": "Normalized device ID matching document ID." },
+        "claimedByUid": { "type": "string", "description": "Firebase Auth UID that claimed the 15-day trial on this device." },
+        "licenseKeyCode": { "type": "string", "description": "Associated trial license key (DSTR-{deviceId})." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on trial start." },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Expiration timestamp (15 days from start)." }
+      },
+      "required": ["deviceId", "claimedByUid", "licenseKeyCode", "createdAt", "expiresAt"]
+    },
+    "UserTrialClaim": {
+      "title": "UserTrialClaim",
+      "description": "One-time 15-day free trial lock per Google user account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID matching document ID." },
+        "userEmail": { "type": "string", "description": "Lowercased verified Google email." },
+        "deviceId": { "type": "string", "description": "Normalized device ID where trial started." },
+        "licenseKeyCode": { "type": "string", "description": "Associated trial license key (DSTR-{deviceId})." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on trial start." },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Expiration timestamp (15 days from start)." }
+      },
+      "required": ["userId", "userEmail", "deviceId", "licenseKeyCode", "createdAt", "expiresAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/vessels/{vesselId}": {
+      "schema": { "$ref": "#/entities/Vessel" },
+      "description": "User-owned vessel particulars and hydrostatic tables."
+    },
+    "/users/{userId}/surveys/{surveyId}": {
+      "schema": { "$ref": "#/entities/DraftSurvey" },
+      "description": "User-owned draft survey records and automated report metrics."
+    },
+    "/licenses/{keyCode}": {
+      "schema": { "$ref": "#/entities/LicenseKey" },
+      "description": "Admin-issued and 15-day trial license keys bound to device IDs."
+    },
+    "/users/{userId}/activations/{deviceId}": {
+      "schema": { "$ref": "#/entities/DeviceActivation" },
+      "description": "User-scoped device activation record verified atomically against /licenses/{keyCode}."
+    },
+    "/license_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/LicenseRequest" },
+      "description": "User-submitted device ID key requests managed by Admin."
+    },
+    "/trial_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/TrialDeviceClaim" },
+      "description": "Prevents multiple 15-day free trials on the same device."
+    },
+    "/user_trial_claims/{userId}": {
+      "schema": { "$ref": "#/entities/UserTrialClaim" },
+      "description": "Prevents multiple 15-day free trials on the same Google account."
+    }
+  }
+}

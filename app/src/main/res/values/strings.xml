@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Draft Survey</string>
+    <string name="auth_title">Giám Định Mớn Nước Tàu Biển</string>
+    <string name="auth_subtitle">Tính toán mớn nước chuẩn IMO/Nemoto, nội suy bảng thủy tĩnh và xuất báo cáo tự động cho giám định viên hàng hải.</string>
+    <string name="auth_sign_in_google">Đăng nhập bằng Google</string>
+    <string name="auth_signing_in">Đang xác thực...</string>
+    <string name="nav_surveys">Giám định</string>
+    <string name="nav_max_load">Max Load</string>
+    <string name="nav_units">Đổi đơn vị</string>
+    <string name="nav_vessels">Đội tàu</string>
+    <string name="action_sign_out">Đăng xuất</string>
+    <string name="action_new_survey">Tạo hồ sơ mới</string>
+    <string name="action_new_vessel">Thêm tàu mới</string>
+    <string name="action_save">Lưu dữ liệu</string>
+    <string name="action_print_pdf">Xuất PDF / In</string>
+    <string name="action_share_report">Chia sẻ báo cáo</string>
+</resources>
